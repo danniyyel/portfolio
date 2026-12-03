@@ -1,0 +1,15 @@
+body {
+    background-color: #090909;
+    color: #ffffff;
+}
+
+.bg-black {
+    background-color: #000000;
+}
+
+.card-project:hover {
+    border: 1px solid #ffffff;
+    cursor: pointer;
+    transform: translateY(-3px);
+    transition: all 0.2s ease-in-out;
+}

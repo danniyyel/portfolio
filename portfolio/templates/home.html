@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<header class="row bg-black p-4 p-md-5 rounded border border-secondary align-items-center mb-5">
+    <div class="col-md-4 text-center mb-3 mb-md-0">
+        <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center" style="width: 180px; height: 180px;">
+            <span class="fs-1 fw-bold text-dark">DEV</span>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold">Desarrollador Backend Python & Django</h1>
+        <h3 class="text-info fs-5 mb-3">Especialista en APIs RESTful, Seguridad JWT y Arquitectura Web</h3>
+        <p class="text-secondary">
+            Bienvenido a mi portafolio profesional. Aquí encontrarás mis proyectos desarrollados con Python, Django, Django REST Framework, PostgreSQL y consumo de servicios externos, junto con artículos técnicos en el blog.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+            <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+            <a href="{% url 'blog:posts' %}" class="btn btn-outline-light">Leer Blog</a>
+            <a href="/api/projects/" class="btn btn-outline-info">Explorar API JSON</a>
+        </div>
+    </div>
+</header>
+
+<section id="proyectos" class="my-4">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Mis Proyectos</h2>
+        <p class="text-secondary">Soluciones backend, integraciones externas y aplicaciones web</p>
+    </div>
+
+    <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-md-4">
+            <div class="card bg-black text-light h-100 card-project border-secondary">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <span class="badge bg-info text-dark align-self-start mb-2">{{ project.technology }}</span>
+                    <h5 class="card-title fw-bold">{{ project.title }}</h5>
+                    <p class="card-text text-secondary flex-grow-1">{{ project.description }}</p>
+                    {% if project.url %}
+                    <a href="{{ project.url }}" target="_blank" class="btn btn-light btn-sm rounded-0 mt-2">Visitar Proyecto</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-secondary py-4">
+            <p>Aún no hay proyectos cargados. Ingresa a <code>/admin</code> o usa <code>POST /api/projects/</code> para agregar uno.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

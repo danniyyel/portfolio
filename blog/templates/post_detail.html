@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<article class="bg-black p-4 p-md-5 rounded border border-secondary">
+    <h1 class="fw-bold">{{ post.title }}</h1>
+    <p class="text-info">{{ post.date|date:'F jS Y' }}</p>
+    {% if post.image %}
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid rounded my-4">
+    {% endif %}
+    <div class="mt-3 lh-lg">
+        {{ post.description|linebreaks }}
+    </div>
+    <hr class="border-secondary my-4">
+    <a href="{% url 'blog:posts' %}" class="btn btn-outline-light btn-sm">&larr; Volver al Blog</a>
+</article>
+{% endblock %}
